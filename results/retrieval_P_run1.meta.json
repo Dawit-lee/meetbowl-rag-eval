@@ -1,0 +1,12 @@
+{
+ "cond": "P",
+ "run": 1,
+ "collection": "meetbowl-eval-pdf",
+ "questions": 248,
+ "candidate_pool": 30,
+ "top_n": 10,
+ "score_threshold": 0.0,
+ "query_expansion": "gemini/gemini-2.5-flash-lite",
+ "query_embedding": "text-embedding-3-large/1536",
+ "finished_at": "2026-11-10T21:51:46+0900"
+}

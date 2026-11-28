@@ -1,0 +1,60 @@
+{
+  "ragas_version": "0.4.3",
+  "original_hash": 1123648447196088022,
+  "language": "korean",
+  "instruction": "Your task is to judge the faithfulness of a series of statements based on a given context. For each statement you must return verdict as 1 if the statement can be directly inferred based on the context or 0 if the statement can not be directly inferred based on the context.",
+  "examples": [
+    {
+      "input": {
+        "context": "존은 XYZ 대학교의 학생입니다. 그는 컴퓨터공학 학위를 취득하고 있습니다. 그는 이번 학기에 자료구조, 알고리즘, 데이터베이스 관리 등 여러 과목을 수강하고 있습니다. 존은 성실한 학생이며 공부와 과제 수행에 상당한 시간을 할애합니다. 그는 종종 도서관에 늦게까지 남아 프로젝트를 진행합니다.",
+        "statements": [
+          "존은 생물학을 전공하고 있습니다.",
+          "존은 인공지능 과목을 수강하고 있습니다.",
+          "존은 헌신적인 학생입니다.",
+          "존은 아르바이트를 하고 있습니다."
+        ]
+      },
+      "output": {
+        "statements": [
+          {
+            "statement": "존은 생물학을 전공하고 있습니다.",
+            "reason": "존의 전공은 명확하게 컴퓨터공학으로 언급되어 있습니다. 그가 생물학을 전공하고 있다는 정보는 없습니다.",
+            "verdict": 0
+          },
+          {
+            "statement": "존은 인공지능 과목을 수강하고 있습니다.",
+            "reason": "문맥에는 존이 현재 수강 중인 과목들이 언급되어 있지만, 인공지능은 언급되어 있지 않습니다. 따라서 존이 인공지능 과목을 수강하고 있다고 추론할 수 없습니다.",
+            "verdict": 0
+          },
+          {
+            "statement": "존은 헌신적인 학생입니다.",
+            "reason": "문맥에는 그가 공부와 과제 수행에 상당한 시간을 할애한다고 명시되어 있습니다. 또한, 그는 종종 도서관에 늦게까지 남아 프로젝트를 진행한다고 언급되어 있어 헌신을 의미합니다.",
+            "verdict": 1
+          },
+          {
+            "statement": "존은 아르바이트를 하고 있습니다.",
+            "reason": "문맥에는 존이 아르바이트를 하고 있다는 정보가 제공되어 있지 않습니다.",
+            "verdict": 0
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "context": "광합성은 식물, 조류, 특정 박테리아가 빛 에너지를 화학 에너지로 전환하는 데 사용하는 과정입니다.",
+        "statements": [
+          "알베르트 아인슈타인은 천재였습니다."
+        ]
+      },
+      "output": {
+        "statements": [
+          {
+            "statement": "알베르트 아인슈타인은 천재였습니다.",
+            "reason": "문맥과 진술은 관련이 없습니다.",
+            "verdict": 0
+          }
+        ]
+      }
+    }
+  ]
+}

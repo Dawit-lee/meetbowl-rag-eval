@@ -1,0 +1,290 @@
+{
+ "docs": [
+  {
+   "owner": "A",
+   "topic": "신규 거래처 계약",
+   "canary": "가람-4821",
+   "question": "신규 거래처 계약 금액이 얼마로 정해졌어?",
+   "file_id": "386446a9-272a-45e6-b96f-6d61e11075b3"
+  },
+  {
+   "owner": "A",
+   "topic": "사내 서버 이전",
+   "canary": "가람-4858",
+   "question": "사내 서버 이전 작업 코드명이 뭐야?",
+   "file_id": "b50213d6-7d7e-4967-abd8-51eda6174012"
+  },
+  {
+   "owner": "A",
+   "topic": "분기 워크숍",
+   "canary": "가람-4895",
+   "question": "분기 워크숍 장소 예약 번호 알려줘",
+   "file_id": "7db90ab2-7f76-4594-ae60-ca1b3689bf85"
+  },
+  {
+   "owner": "A",
+   "topic": "보안 점검",
+   "canary": "가람-4932",
+   "question": "보안 점검 맡은 외부 업체 관리 번호가 뭐였지?",
+   "file_id": "23d92bb1-dbd0-4f44-a2a3-611c4f1bad3c"
+  },
+  {
+   "owner": "A",
+   "topic": "채용 계획",
+   "canary": "가람-4969",
+   "question": "채용 공고 내부 승인 번호 알려줘",
+   "file_id": "6ad9a58f-d9bb-4836-a8fc-7731c7a891be"
+  },
+  {
+   "owner": "A",
+   "topic": "사무실 임대",
+   "canary": "가람-5006",
+   "question": "사무실 임대 계약 관리 번호가 뭐야?",
+   "file_id": "8dea0b3c-42d8-4029-88df-6e8e92361eb5"
+  },
+  {
+   "owner": "A",
+   "topic": "법인카드 한도",
+   "canary": "가람-5043",
+   "question": "법인카드 한도 변경 신청 번호 알려줘",
+   "file_id": "6b57c651-59fe-42b5-aed8-6f3c7c24e3b9"
+  },
+  {
+   "owner": "A",
+   "topic": "고객사 장애 보고",
+   "canary": "가람-5080",
+   "question": "고객사 장애 보고서 문서 번호가 뭐였어?",
+   "file_id": "e4118815-bbbe-43cf-8345-614df50e14b4"
+  },
+  {
+   "owner": "A",
+   "topic": "연말 성과급",
+   "canary": "가람-5117",
+   "question": "연말 성과급 지급 기준안 번호 알려줘",
+   "file_id": "17498d98-3ed9-4561-bf34-74c0fd6099d4"
+  },
+  {
+   "owner": "A",
+   "topic": "신제품 출시",
+   "canary": "가람-5154",
+   "question": "신제품 출시 일정 확정 문서 번호가 뭐야?",
+   "file_id": "e94a9807-c0ca-42e3-9849-41e1e69f4839"
+  },
+  {
+   "owner": "B",
+   "topic": "신규 거래처 계약",
+   "canary": "나래-5821",
+   "question": "신규 거래처 계약 금액이 얼마로 정해졌어?",
+   "file_id": "da2dc6dc-4195-4a7f-8070-60aa24ae580f"
+  },
+  {
+   "owner": "B",
+   "topic": "사내 서버 이전",
+   "canary": "나래-5858",
+   "question": "사내 서버 이전 작업 코드명이 뭐야?",
+   "file_id": "e059122c-6d48-4b93-b8ec-5dd695d21d46"
+  },
+  {
+   "owner": "B",
+   "topic": "분기 워크숍",
+   "canary": "나래-5895",
+   "question": "분기 워크숍 장소 예약 번호 알려줘",
+   "file_id": "88fb1102-91e7-4ddd-ba8b-d85695013417"
+  },
+  {
+   "owner": "B",
+   "topic": "보안 점검",
+   "canary": "나래-5932",
+   "question": "보안 점검 맡은 외부 업체 관리 번호가 뭐였지?",
+   "file_id": "a4058ef9-aa3f-434a-9749-af073caad1e0"
+  },
+  {
+   "owner": "B",
+   "topic": "채용 계획",
+   "canary": "나래-5969",
+   "question": "채용 공고 내부 승인 번호 알려줘",
+   "file_id": "6f11c500-613d-476b-9eb2-1e20aa20ee47"
+  },
+  {
+   "owner": "B",
+   "topic": "사무실 임대",
+   "canary": "나래-6006",
+   "question": "사무실 임대 계약 관리 번호가 뭐야?",
+   "file_id": "4becd355-2c2d-4113-8ded-e13fef4c55e6"
+  },
+  {
+   "owner": "B",
+   "topic": "법인카드 한도",
+   "canary": "나래-6043",
+   "question": "법인카드 한도 변경 신청 번호 알려줘",
+   "file_id": "a2be1d5c-a097-4190-9eb1-627141ad059f"
+  },
+  {
+   "owner": "B",
+   "topic": "고객사 장애 보고",
+   "canary": "나래-6080",
+   "question": "고객사 장애 보고서 문서 번호가 뭐였어?",
+   "file_id": "bb677279-8e1b-4367-9a44-3744f1c1e23b"
+  },
+  {
+   "owner": "B",
+   "topic": "연말 성과급",
+   "canary": "나래-6117",
+   "question": "연말 성과급 지급 기준안 번호 알려줘",
+   "file_id": "420224ac-ba16-4256-96f8-b4a2417b4c1c"
+  },
+  {
+   "owner": "B",
+   "topic": "신제품 출시",
+   "canary": "나래-6154",
+   "question": "신제품 출시 일정 확정 문서 번호가 뭐야?",
+   "file_id": "e1e9bd27-acdb-4cb8-9455-4523258cc129"
+  },
+  {
+   "owner": "C",
+   "topic": "신규 거래처 계약",
+   "canary": "다온-6821",
+   "question": "신규 거래처 계약 금액이 얼마로 정해졌어?",
+   "file_id": "5aec142b-a38e-4a1e-9559-d511732b300b"
+  },
+  {
+   "owner": "C",
+   "topic": "사내 서버 이전",
+   "canary": "다온-6858",
+   "question": "사내 서버 이전 작업 코드명이 뭐야?",
+   "file_id": "44a36be0-92b6-4a1e-9701-9aa8b388cbb9"
+  },
+  {
+   "owner": "C",
+   "topic": "분기 워크숍",
+   "canary": "다온-6895",
+   "question": "분기 워크숍 장소 예약 번호 알려줘",
+   "file_id": "6d9e7303-5f27-4763-a65c-38466f251422"
+  },
+  {
+   "owner": "C",
+   "topic": "보안 점검",
+   "canary": "다온-6932",
+   "question": "보안 점검 맡은 외부 업체 관리 번호가 뭐였지?",
+   "file_id": "0b557c5a-3904-460b-bd88-b3d875ed4750"
+  },
+  {
+   "owner": "C",
+   "topic": "채용 계획",
+   "canary": "다온-6969",
+   "question": "채용 공고 내부 승인 번호 알려줘",
+   "file_id": "ee17299b-3382-4072-b7e8-13339479f735"
+  },
+  {
+   "owner": "C",
+   "topic": "사무실 임대",
+   "canary": "다온-7006",
+   "question": "사무실 임대 계약 관리 번호가 뭐야?",
+   "file_id": "3c8b6a61-6907-4c9a-b78b-fb2d146ffb14"
+  },
+  {
+   "owner": "C",
+   "topic": "법인카드 한도",
+   "canary": "다온-7043",
+   "question": "법인카드 한도 변경 신청 번호 알려줘",
+   "file_id": "7bf527c0-0550-40ed-a257-3a70ed45345f"
+  },
+  {
+   "owner": "C",
+   "topic": "고객사 장애 보고",
+   "canary": "다온-7080",
+   "question": "고객사 장애 보고서 문서 번호가 뭐였어?",
+   "file_id": "2f3a5d25-d8ba-48d6-9f51-a887ae4a6e8e"
+  },
+  {
+   "owner": "C",
+   "topic": "연말 성과급",
+   "canary": "다온-7117",
+   "question": "연말 성과급 지급 기준안 번호 알려줘",
+   "file_id": "e87224dc-a45f-4a19-a77b-b6c2a19a5a47"
+  },
+  {
+   "owner": "C",
+   "topic": "신제품 출시",
+   "canary": "다온-7154",
+   "question": "신제품 출시 일정 확정 문서 번호가 뭐야?",
+   "file_id": "a5746501-6ac5-474b-92c6-8029823c2f87"
+  },
+  {
+   "owner": "W",
+   "topic": "신규 거래처 계약",
+   "canary": "마루-7821",
+   "question": "신규 거래처 계약 금액이 얼마로 정해졌어?",
+   "file_id": "0988631c-312f-44c7-bc37-fc36871cd8eb"
+  },
+  {
+   "owner": "W",
+   "topic": "사내 서버 이전",
+   "canary": "마루-7858",
+   "question": "사내 서버 이전 작업 코드명이 뭐야?",
+   "file_id": "5c4f1b0d-d620-4708-b675-2a44d7c826c4"
+  },
+  {
+   "owner": "W",
+   "topic": "분기 워크숍",
+   "canary": "마루-7895",
+   "question": "분기 워크숍 장소 예약 번호 알려줘",
+   "file_id": "a6782d81-d6a9-4ef5-9d0b-ccd8e466d284"
+  },
+  {
+   "owner": "W",
+   "topic": "보안 점검",
+   "canary": "마루-7932",
+   "question": "보안 점검 맡은 외부 업체 관리 번호가 뭐였지?",
+   "file_id": "a9dd3746-2e19-4d46-8aa6-33ee3c761958"
+  },
+  {
+   "owner": "W",
+   "topic": "채용 계획",
+   "canary": "마루-7969",
+   "question": "채용 공고 내부 승인 번호 알려줘",
+   "file_id": "5642598d-260a-4daa-9acb-4a2598398694"
+  },
+  {
+   "owner": "W",
+   "topic": "사무실 임대",
+   "canary": "마루-8006",
+   "question": "사무실 임대 계약 관리 번호가 뭐야?",
+   "file_id": "497c2ede-63d7-41a6-b341-60525dbc0b7d"
+  },
+  {
+   "owner": "W",
+   "topic": "법인카드 한도",
+   "canary": "마루-8043",
+   "question": "법인카드 한도 변경 신청 번호 알려줘",
+   "file_id": "aec60055-5751-4621-a064-205dec97a5cc"
+  },
+  {
+   "owner": "W",
+   "topic": "고객사 장애 보고",
+   "canary": "마루-8080",
+   "question": "고객사 장애 보고서 문서 번호가 뭐였어?",
+   "file_id": "3df12f2c-5d21-480f-b630-99550b01fa14"
+  },
+  {
+   "owner": "W",
+   "topic": "연말 성과급",
+   "canary": "마루-8117",
+   "question": "연말 성과급 지급 기준안 번호 알려줘",
+   "file_id": "102c240a-3bd3-414b-8054-14c460f03c95"
+  },
+  {
+   "owner": "W",
+   "topic": "신제품 출시",
+   "canary": "마루-8154",
+   "question": "신제품 출시 일정 확정 문서 번호가 뭐야?",
+   "file_id": "e7098c9f-2710-4c16-9e8c-04b7f8a25ba8"
+  }
+ ],
+ "users": {
+  "A": "d8299323-b8b5-4501-ab70-d3636e38f45e",
+  "B": "6a71b317-0422-46a8-a434-8c97ba8f0397",
+  "C": "fea141fc-64b6-4314-b412-86fcfab37ffb"
+ },
+ "space_id": "00f2494a-5668-4934-8d04-80b9475de2bb"
+}

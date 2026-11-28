@@ -1,0 +1,202 @@
+{
+ "G4-08": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G8-03": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G3-05": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G7-02": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G6-01": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G8-07": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G4-30": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G4-15": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G3-07": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G7-01": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G4-17": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G3-21": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G8-10": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G6-22": {
+  "correctness": 1,
+  "grounded": "예"
+ },
+ "G6-26": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G5-08": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G8-16": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G2-24": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G4-25": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G7-09": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G5-21": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G5-07": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G3-20": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G8-19": {
+  "correctness": 1,
+  "grounded": "아니오"
+ },
+ "G8-18": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G6-10": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G6-24": {
+  "correctness": 1,
+  "grounded": "예"
+ },
+ "G3-14": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G2-32": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G3-02": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G7-15": {
+  "correctness": 1,
+  "grounded": "예"
+ },
+ "G3-31": {
+  "correctness": 1,
+  "grounded": "아니오"
+ },
+ "G1-20": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G1-22": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G4-10": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G6-04": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G1-17": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G1-25": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G3-08": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G5-04": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G3-24": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G6-02": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G8-13": {
+  "correctness": 1,
+  "grounded": "아니오"
+ },
+ "G1-28": {
+  "correctness": 1,
+  "grounded": "예"
+ },
+ "G3-18": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G5-26": {
+  "correctness": 2,
+  "grounded": "아니오"
+ },
+ "G5-18": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G1-26": {
+  "correctness": 0,
+  "grounded": "아니오"
+ },
+ "G2-20": {
+  "correctness": 2,
+  "grounded": "예"
+ },
+ "G1-09": {
+  "correctness": 0,
+  "grounded": "아니오"
+ }
+}

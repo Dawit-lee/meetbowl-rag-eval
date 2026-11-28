@@ -1,0 +1,16 @@
+{
+ "file": "eval_set_v2.jsonl",
+ "sha256": "2499f6cd791e2fca051b9c3be2a5da3312080362a1df868fae4f04b5c1401c76",
+ "count": 248,
+ "by_type": {
+  "acronym": 40,
+  "named_entity": 42,
+  "numeric": 42,
+  "semantic": 55,
+  "multi_doc": 37,
+  "unanswerable": 32
+ },
+ "edited_by_user": 0,
+ "frozen_at": "2026-11-10",
+ "author": "질문 초안은 모두 LLM(Claude) 작성, 사용자가 검수표의 권장 판정(채택 248·삭제 24)을 확인하고 그대로 승인"
+}
