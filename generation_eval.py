@@ -3,6 +3,7 @@
 사용: python -m evaluation.generation_eval ask | judge | judge_batch | report | sample
 judge_batch는 judge와 같은 프롬프트·모델을 OpenAI Batch API(반값, 최대 24시간)로 보낸다. 끊겨도 다시 실행하면 같은 배치를 이어서 기다린다.
 EVAL_BASE=_M1이면 그 실행에서 응답에 성공한 답할 수 있는 질문만 대상으로 한다(비용 절감).
+EVAL_ANSWERABLE=1이면 답 없음 질문을 뺀다.
 """
 
 import asyncio
@@ -58,6 +59,8 @@ def load_questions() -> list[dict]:
     if BASE:
         base = read_jsonl(OUT / f"generation_P{BASE}_answers.jsonl")
         questions = [q for q in questions if q["type"] != "unanswerable" and base[q["id"]]["status"] == 200]
+    if os.environ.get("EVAL_ANSWERABLE"):
+        questions = [q for q in questions if q["type"] != "unanswerable"]
     return questions
 
 
