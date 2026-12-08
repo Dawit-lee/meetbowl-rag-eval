@@ -1,0 +1,26 @@
+{
+ "ragas": "0.4.3",
+ "judge_gen": "gpt-4.1",
+ "judge_ret": "gpt-4.1-mini",
+ "prompt_translator": "gpt-4.1",
+ "embedding": "text-embedding-3-large",
+ "korean_prompts": true,
+ "answers": "generation_P_K1_answers.jsonl",
+ "retrieved": "retrieval_P_K1_run1.jsonl",
+ "workers": 2,
+ "n_gen": 50,
+ "n_ret": 50,
+ "excluded_no_sources": 0,
+ "gen": {
+  "means": {
+   "faithfulness": 0.896,
+   "answer_relevancy": 0.6134
+  },
+  "nan": {
+   "faithfulness": 0,
+   "answer_relevancy": 0
+  },
+  "input_tokens": 353124,
+  "output_tokens": 30891
+ }
+}

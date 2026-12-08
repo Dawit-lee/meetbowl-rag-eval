@@ -1,0 +1,38 @@
+{
+ "ragas": "0.4.3",
+ "judge_gen": "gpt-4.1",
+ "judge_ret": "gpt-4.1-mini",
+ "prompt_translator": "gpt-4.1",
+ "embedding": "text-embedding-3-large",
+ "korean_prompts": true,
+ "answers": "generation_P_M1_answers.jsonl",
+ "retrieved": "retrieval_P_M1_run1.jsonl",
+ "workers": 2,
+ "n_gen": 174,
+ "n_ret": 187,
+ "excluded_no_sources": 13,
+ "gen": {
+  "means": {
+   "faithfulness": 0.8753,
+   "answer_relevancy": 0.6199
+  },
+  "nan": {
+   "faithfulness": 0,
+   "answer_relevancy": 0
+  },
+  "input_tokens": 1127064,
+  "output_tokens": 115122
+ },
+ "ret": {
+  "means": {
+   "llm_context_precision_with_reference": 0.6035,
+   "context_recall": 0.7941
+  },
+  "nan": {
+   "llm_context_precision_with_reference": 0,
+   "context_recall": 0
+  },
+  "input_tokens": 7513800,
+  "output_tokens": 134187
+ }
+}

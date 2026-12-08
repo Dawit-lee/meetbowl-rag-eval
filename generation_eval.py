@@ -1,6 +1,8 @@
 """L2 끝단 생성 평가: BE 챗봇 API로 실제 답변을 받고(ask), OpenAI로 판정하고(judge), 집계한다(report).
 
-사용: python -m evaluation.generation_eval ask | judge | report | sample
+사용: python -m evaluation.generation_eval ask | judge | judge_batch | report | sample
+judge_batch는 judge와 같은 프롬프트·모델을 OpenAI Batch API(반값, 최대 24시간)로 보낸다. 끊겨도 다시 실행하면 같은 배치를 이어서 기다린다.
+EVAL_BASE=_M1이면 그 실행에서 응답에 성공한 답할 수 있는 질문만 대상으로 한다(비용 절감).
 """
 
 import asyncio
@@ -9,6 +11,7 @@ import json
 import os
 import random
 import sys
+import time
 from pathlib import Path
 
 import httpx
@@ -17,6 +20,7 @@ from evaluation.score_retrieval import evidence_in
 
 ROOT = Path(__file__).resolve().parent
 TAG = os.environ.get("EVAL_TAG", "")  # 예: _M1 → generation_P_M1_*.jsonl (기준선 결과를 덮어쓰지 않게)
+BASE = os.environ.get("EVAL_BASE")
 OUT = ROOT / "results"
 BE = "http://localhost:8090/api/v1"
 CORPUS = Path(__file__).resolve().parents[2] / "corpus"  # 원래 폴더 구조: <루트>/ai/evaluation, <루트>/corpus
@@ -50,7 +54,11 @@ JUDGE_PROMPT = """너는 RAG 챗봇 답변을 채점하는 평가자다. 아래 
 
 
 def load_questions() -> list[dict]:
-    return [json.loads(line) for line in (ROOT / "eval_set_v2.jsonl").read_text().splitlines() if line.strip()]
+    questions = [json.loads(line) for line in (ROOT / "eval_set_v2.jsonl").read_text().splitlines() if line.strip()]
+    if BASE:
+        base = read_jsonl(OUT / f"generation_P{BASE}_answers.jsonl")
+        questions = [q for q in questions if q["type"] != "unanswerable" and base[q["id"]]["status"] == 200]
+    return questions
 
 
 def read_jsonl(path: Path) -> dict:
@@ -99,6 +107,56 @@ async def ask() -> None:
     print("answers", len(rows), "비정상", sum(1 for r in rows.values() if r["status"] != 200))
 
 
+def judge_body(question: dict, answer: dict) -> dict:
+    prompt = JUDGE_PROMPT.format(
+        question=question["question"], expected=question["expected_answer"],
+        key_facts="; ".join(question.get("key_facts") or []) or "(없음)",
+        sources="\n\n".join(f"[{i + 1}] {s['title']}\n{s['snippet']}" for i, s in enumerate(answer["sources"])) or "(출처 없음)",
+        answer=answer["answer"] or "(빈 답변)",
+    )
+    return {"model": JUDGE_MODEL, "temperature": 0, "response_format": {"type": "json_object"},
+            "messages": [{"role": "user", "content": prompt}]}
+
+
+def judge_batch() -> None:
+    from evaluation.retrieval_eval import eval_env
+
+    answers = read_jsonl(OUT / f"generation_P{TAG}_answers.jsonl")
+    path = OUT / f"generation_P{TAG}_judge.jsonl"
+    state = OUT / f"generation_P{TAG}_batch_id.txt"
+    done = read_jsonl(path)
+    client = httpx.Client(base_url="https://api.openai.com/v1", timeout=300, transport=httpx.HTTPTransport(retries=5),
+                          headers={"Authorization": f"Bearer {eval_env()['OPENAI_API_KEY']}"})
+    if not state.exists():
+        pending = [q for q in load_questions() if q["id"] not in done and answers.get(q["id"], {}).get("status") == 200]
+        lines = "\n".join(json.dumps({"custom_id": q["id"], "method": "POST", "url": "/v1/chat/completions", "body": judge_body(q, answers[q["id"]])}, ensure_ascii=False) for q in pending)
+        upload = client.post("/files", data={"purpose": "batch"}, files={"file": ("judge.jsonl", lines.encode())}).raise_for_status().json()
+        batch = client.post("/batches", json={"input_file_id": upload["id"], "endpoint": "/v1/chat/completions", "completion_window": "24h"}).raise_for_status().json()
+        state.write_text(batch["id"])
+        print("배치 제출", len(pending), batch["id"], flush=True)
+    while True:
+        try:
+            batch = client.get(f"/batches/{state.read_text()}").raise_for_status().json()
+        except httpx.HTTPError as error:
+            print("상태 조회 실패, 재시도", type(error).__name__, flush=True)
+            batch = {"status": "unknown"}
+        if batch["status"] in ("completed", "failed", "expired", "cancelled"):
+            break
+        time.sleep(60)
+    print(batch["status"], batch["request_counts"], batch.get("errors"), batch.get("usage"), flush=True)
+    if batch.get("output_file_id"):
+        rows = [json.loads(line) for line in client.get(f"/files/{batch['output_file_id']}/content").raise_for_status().text.splitlines()]
+        with path.open("a") as handle:
+            for row in rows:
+                if row["response"]["status_code"] == 200:
+                    content = row["response"]["body"]["choices"][0]["message"]["content"]
+                    handle.write(json.dumps({"id": row["custom_id"], **json.loads(content)}, ensure_ascii=False) + "\n")
+    state.unlink()  # 빠진 문항이 있으면 다시 실행할 때 그 문항만 새 배치로 보낸다
+    print("judged", len(read_jsonl(path)))
+    if batch["status"] != "completed":
+        sys.exit(1)
+
+
 async def judge() -> None:
     answers = read_jsonl(OUT / f"generation_P{TAG}_answers.jsonl")
     path = OUT / f"generation_P{TAG}_judge.jsonl"
@@ -110,20 +168,13 @@ async def judge() -> None:
     async with httpx.AsyncClient(timeout=120) as client:
 
         async def one(question: dict) -> dict:
-            answer = answers[question["id"]]
-            prompt = JUDGE_PROMPT.format(
-                question=question["question"], expected=question["expected_answer"],
-                key_facts="; ".join(question.get("key_facts") or []) or "(없음)",
-                sources="\n\n".join(f"[{i + 1}] {s['title']}\n{s['snippet']}" for i, s in enumerate(answer["sources"])) or "(출처 없음)",
-                answer=answer["answer"] or "(빈 답변)",
-            )
+            body = judge_body(question, answers[question["id"]])
             async with semaphore:
                 for attempt in range(4):
                     response = await client.post(
                         "https://api.openai.com/v1/chat/completions",
                         headers={"Authorization": f"Bearer {key}"},
-                        json={"model": JUDGE_MODEL, "temperature": 0, "response_format": {"type": "json_object"},
-                              "messages": [{"role": "user", "content": prompt}]},
+                        json=body,
                     )
                     if response.status_code == 200:
                         return {"id": question["id"], **json.loads(response.json()["choices"][0]["message"]["content"])}
@@ -141,7 +192,8 @@ async def judge() -> None:
 def report() -> None:
     questions = {q["id"]: q for q in load_questions()}
     answers = read_jsonl(OUT / f"generation_P{TAG}_answers.jsonl")
-    judged = {i: j for i, j in read_jsonl(OUT / f"generation_P{TAG}_judge.jsonl").items() if "judge_error" not in j}
+    answers = {i: a for i, a in answers.items() if i in questions}
+    judged = {i: j for i, j in read_jsonl(OUT / f"generation_P{TAG}_judge.jsonl").items() if i in questions and "judge_error" not in j}
     file_of = dict(line.split("\t")[:2] for line in (CORPUS / "uploads_P.tsv").read_text().splitlines())
     answerable = [i for i, q in questions.items() if q["type"] != "unanswerable" and i in judged]
     unanswerable = [i for i, q in questions.items() if q["type"] == "unanswerable" and i in judged]
@@ -205,4 +257,4 @@ if __name__ == "__main__":
     if command in ("ask", "judge"):
         asyncio.run({"ask": ask, "judge": judge}[command]())
     else:
-        {"report": report, "sample": sample}[command]()
+        {"judge_batch": judge_batch, "report": report, "sample": sample}[command]()

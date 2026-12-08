@@ -39,6 +39,10 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--tag", default="full")
     parser.add_argument("--no-adapt", action="store_true")
+    parser.add_argument("--answers", default="generation_P_answers.jsonl")
+    parser.add_argument("--retrieved", default="retrieval_P_run1.jsonl")
+    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--gen-base", help="이 태그의 gen 점수가 있고 이번 답변에도 출처가 있는 문항만, gen 지표만 잰다(비용 절감)")
     args = parser.parse_args()
 
     key = next((l.split("=", 1)[1].strip().strip('"').strip("'") for n in (".env.eval-openai", ".env") if (ROOT.parent / n).exists() for l in (ROOT.parent / n).read_text().splitlines() if l.startswith("OPENAI_API_KEY=")))
@@ -47,10 +51,13 @@ def main() -> None:
     embeddings = LangchainEmbeddingsWrapper(OpenAIEmbeddings(model=EMBED, api_key=key))
 
     questions = rows(ROOT / "eval_set_v2.jsonl")
-    answers = rows(OUT / "generation_P_answers.jsonl")
-    retrieved = rows(OUT / "retrieval_P_run1.jsonl")
+    answers = rows(OUT / args.answers)
+    retrieved = rows(OUT / args.retrieved)
     # 대상: 답할 수 있는 질문 중 응답에 성공한 것. 503 실패와 답 없음 질문은 뺀다.
-    ids = sorted(i for i, q in questions.items() if q["type"] != "unanswerable" and answers[i]["status"] == 200)
+    ids = sorted(i for i, q in questions.items() if q["type"] != "unanswerable" and i in answers and answers[i]["status"] == 200)
+    if args.gen_base:
+        base = rows(OUT / f"ragas_gen_{args.gen_base}.jsonl")
+        ids = [i for i in ids if i in base and answers[i]["sources"]]
     if args.limit:
         ids = sorted(random.Random(20261111).sample(ids, args.limit))
 
@@ -77,10 +84,13 @@ def main() -> None:
                 metric.save_prompts(str(cache))
         adapted = True
 
-    config = RunConfig(max_workers=6, timeout=180, max_retries=6)
+    config = RunConfig(max_workers=args.workers, timeout=300, max_retries=10, max_wait=90)  # 동시 6개에서 ret 지표 111건이 일시 실패(NaN)했다
     summary = {"ragas": __import__("ragas").__version__, "judge_gen": JUDGE, "judge_ret": RET_JUDGE, "prompt_translator": JUDGE, "embedding": EMBED, "korean_prompts": adapted,
+               "answers": args.answers, "retrieved": args.retrieved, "workers": args.workers,
                "n_gen": len(gen_ids), "n_ret": len(ids), "excluded_no_sources": len(ids) - len(gen_ids)}
     for name, dataset, metrics, id_list in (("gen", gen, gen_metrics, gen_ids), ("ret", ret, ret_metrics, ids)):
+        if name == "ret" and args.gen_base:
+            continue
         result = evaluate(dataset, metrics=metrics, run_config=config, token_usage_parser=get_token_usage_for_openai, show_progress=False)
         frame = result.to_pandas()
         frame.insert(0, "id", id_list)

@@ -1,0 +1,10 @@
+{
+ "source": "meetbowl-eval-pdf",
+ "embedding": "text-embedding-3-large/1536",
+ "points": 2460,
+ "K1": "meetbowl-eval-pdf-kiwi",
+ "K2_chars_before": 2926580,
+ "K2_chars_after": 3857493,
+ "K2": "meetbowl-eval-pdf-kiwisp",
+ "seconds": 162
+}

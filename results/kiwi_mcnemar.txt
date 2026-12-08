@@ -1,0 +1,5 @@
+K0A vs K1A: n=216 K0A만 2, K1A만 40, 정확 McNemar p=4.1e-10
+K1A vs K2bA: n=216 K1A만 7, K2bA만 6, 정확 McNemar p=1
+K1A vs K0B: n=216 K1A만 26, K0B만 4, 정확 McNemar p=5.9e-05
+K0D vs K1D: n=216 K0D만 1, K1D만 122, 정확 McNemar p=2.3e-35
+K0B vs K2B: n=216 K0B만 21, K2B만 8, 정확 McNemar p=0.024

@@ -103,6 +103,8 @@ async def main() -> None:
     parser.add_argument("--budget", type=int, default=0, help="M1: CHAT_CONTEXT_CHAR_BUDGET")
     parser.add_argument("--merge-max", type=int, default=0, help="M2: 문서당 병합 한도(기본 2,000)")
     parser.add_argument("--tag", default="", help="결과 파일 이름 접미사")
+    parser.add_argument("--collection", default="", help="cond의 기본 컬렉션 대신 쓸 컬렉션(Kiwi 변형 등)")
+    parser.add_argument("--expansions", default="", help="이전 결과 jsonl의 질의 확장을 재사용(짝 비교에서 확장 잡음 제거)")
     args = parser.parse_args()
 
     from app.container import build_container
@@ -114,7 +116,11 @@ async def main() -> None:
         import app.rag.source_merge as source_merge
 
         source_merge._MAX_SNIPPET_CHARS = args.merge_max
-    settings = team_final_settings(cond["collection"], args.budget)
+    collection = args.collection or cond["collection"]
+    settings = team_final_settings(collection, args.budget)
+    reused = {}
+    if args.expansions:
+        reused = {r["id"]: r["expanded"] for r in (json.loads(l) for l in Path(args.expansions).read_text().splitlines() if l.strip())}
     provider = single_pass_provider(build_container(settings))
     retrievers = {
         "A": provider._retriever,
@@ -142,7 +148,7 @@ async def main() -> None:
             )
             started = time.perf_counter()
             # 질의 확장은 질문당 한 번만 하고 A/B/D가 같은 확장 결과를 쓴다(짝 비교를 공정하게).
-            expanded = await provider._query_expander.search_queries(question["question"])
+            expanded = reused.get(question["id"]) or await provider._query_expander.search_queries(question["question"])
             record = {"id": question["id"], "expanded": expanded, "variants": {}}
             for name in variants:
                 queries = [question["question"]] if name == "C" else expanded
@@ -171,7 +177,9 @@ async def main() -> None:
     meta = {
         "cond": args.cond,
         "run": args.run,
-        "collection": cond["collection"],
+        "collection": collection,
+        "sparse_tokenizer": os.getenv("SPARSE_TOKENIZER", "regex"),
+        "expansions": args.expansions or "live",
         "questions": len(questions),
         "candidate_pool": provider._candidate_pool,
         "top_n": provider._top_n,
